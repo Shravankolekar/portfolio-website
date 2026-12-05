@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" fill="none">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="800" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070a1b"/>
+      <stop offset="55%" stop-color="#130f2b"/>
+      <stop offset="100%" stop-color="#071226"/>
+    </linearGradient>
+    <radialGradient id="glow2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.24"/>
+      <stop offset="60%" stop-color="#8b5cf6" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="dropGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fb7185"/>
+      <stop offset="100%" stop-color="#e11d48"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="480" fill="url(#bg2)"/>
+  <circle cx="400" cy="240" r="245" fill="url(#glow2)"/>
+  <!-- Subtle Grid -->
+  <g stroke="#1e293b" stroke-opacity="0.4" stroke-width="1">
+    <path d="M0 96H800M0 192H800M0 288H800M0 384H800"/>
+    <path d="M160 0V480M320 0V480M480 0V480M640 0V480"/>
+  </g>
+  <!-- Left Card: Blood Drop & Inventory Matrix -->
+  <rect x="96" y="74" width="276" height="332" rx="18" fill="#0f172a" fill-opacity="0.92" stroke="#38bdf8" stroke-opacity="0.3" stroke-width="1.5"/>
+  <!-- Glowing Drop Illustration -->
+  <circle cx="234" cy="175" r="64" fill="#f43f5e" fill-opacity="0.12" stroke="#fb7185" stroke-opacity="0.35" stroke-dasharray="5 5"/>
+  <path d="M234 128C234 128 268 168 268 191C268 209.778 252.778 225 234 225C215.222 225 200 209.778 200 191C200 168 234 128 234 128Z" fill="url(#dropGrad)"/>
+  <path d="M222 186C222 195 227 202 234 205" stroke="#ffe4e6" stroke-width="3" stroke-linecap="round" stroke-opacity="0.7"/>
+  <!-- Blood Group Badges -->
+  <rect x="122" y="266" width="50" height="34" rx="8" fill="#1e293b" stroke="#fb7185" stroke-opacity="0.5"/>
+  <text x="147" y="288" text-anchor="middle" fill="#fda4af" font-family="monospace" font-size="14" font-weight="bold">A+</text>
+  <rect x="182" y="266" width="50" height="34" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-opacity="0.5"/>
+  <text x="207" y="288" text-anchor="middle" fill="#7dd3fc" font-family="monospace" font-size="14" font-weight="bold">B+</text>
+  <rect x="242" y="266" width="50" height="34" rx="8" fill="#1e293b" stroke="#a78bfa" stroke-opacity="0.5"/>
+  <text x="267" y="288" text-anchor="middle" fill="#c4b5fd" font-family="monospace" font-size="14" font-weight="bold">O-</text>
+  <rect x="302" y="266" width="50" height="34" rx="8" fill="#1e293b" stroke="#34d399" stroke-opacity="0.5"/>
+  <text x="327" y="288" text-anchor="middle" fill="#6ee7b7" font-family="monospace" font-size="14" font-weight="bold">AB+</text>
+  <rect x="122" y="322" width="230" height="12" rx="6" fill="#1e293b"/>
+  <rect x="122" y="322" width="176" height="12" rx="6" fill="url(#dropGrad)"/>
+  <rect x="122" y="352" width="190" height="12" rx="6" fill="#1e293b"/>
+  <rect x="122" y="352" width="140" height="12" rx="6" fill="#06b6d4"/>
+  <!-- Right Card: Donor & Hospital Request Feed -->
+  <rect x="394" y="74" width="310" height="332" rx="18" fill="#0f172a" fill-opacity="0.92" stroke="#8b5cf6" stroke-opacity="0.35" stroke-width="1.5"/>
+  <rect x="420" y="102" width="150" height="14" rx="5" fill="#64748b"/>
+  <rect x="614" y="99" width="64" height="20" rx="10" fill="#10b981" fill-opacity="0.22" stroke="#10b981" stroke-opacity="0.5"/>
+  <!-- Inventory Bars -->
+  <rect x="420" y="142" width="258" height="62" rx="10" fill="#131f3a" stroke="#1e293b"/>
+  <circle cx="446" cy="173" r="14" fill="#f43f5e" fill-opacity="0.2"/>
+  <circle cx="446" cy="173" r="6" fill="#fb7185"/>
+  <rect x="474" y="160" width="110" height="9" rx="4" fill="#cbd5e1" fill-opacity="0.7"/>
+  <rect x="474" y="177" width="160" height="7" rx="3.5" fill="#475569"/>
+  <rect x="420" y="218" width="258" height="62" rx="10" fill="#131f3a" stroke="#1e293b"/>
+  <circle cx="446" cy="249" r="14" fill="#06b6d4" fill-opacity="0.2"/>
+  <circle cx="446" cy="249" r="6" fill="#22d3ee"/>
+  <rect x="474" y="236" width="130" height="9" rx="4" fill="#cbd5e1" fill-opacity="0.7"/>
+  <rect x="474" y="253" width="140" height="7" rx="3.5" fill="#475569"/>
+  <rect x="420" y="294" width="258" height="62" rx="10" fill="#131f3a" stroke="#1e293b"/>
+  <circle cx="446" cy="325" r="14" fill="#8b5cf6" fill-opacity="0.2"/>
+  <circle cx="446" cy="325" r="6" fill="#a78bfa"/>
+  <rect x="474" y="312" width="120" height="9" rx="4" fill="#cbd5e1" fill-opacity="0.7"/>
+  <rect x="474" y="329" width="175" height="7" rx="3.5" fill="#475569"/>
+</svg>
