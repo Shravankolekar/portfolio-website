@@ -33,6 +33,11 @@ export default function Contact() {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
+  const buildMailtoHref = () => {
+    const body = `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`;
+    return `mailto:${PROFILE.email}?subject=${encodeURIComponent(formData.subject || 'Portfolio Inquiry')}&body=${encodeURIComponent(body)}`;
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -40,6 +45,7 @@ export default function Contact() {
       setStatus({
         type: 'error',
         message: 'Please fill in all fields before sending your message.',
+        showMailto: false,
       });
       return;
     }
@@ -51,14 +57,13 @@ export default function Contact() {
     if (!serviceId || !templateId || !publicKey) {
       setStatus({
         type: 'error',
-        message:
-          'EmailJS environment variables (VITE_EMAILJS_SERVICE_ID, VITE_EMAILJS_TEMPLATE_ID, VITE_EMAILJS_PUBLIC_KEY) are not configured yet. Please configure .env or email directly at ' +
-          PROFILE.email,
+        message: `Direct form delivery is not configured yet. Click below to send your message directly to ${PROFILE.email} via your email app.`,
+        showMailto: true,
       });
       return;
     }
 
-    setStatus({ type: 'loading', message: 'Sending your message...' });
+    setStatus({ type: 'loading', message: 'Sending your message...', showMailto: false });
 
     try {
       await emailjs.send(
@@ -78,14 +83,16 @@ export default function Contact() {
 
       setStatus({
         type: 'success',
-        message: `Thank you, ${formData.name}! Your message has been sent successfully. I will get back to you soon.`,
+        message: `Thank you, ${formData.name}! Your message has been sent to ${PROFILE.email}. I will get back to you soon.`,
+        showMailto: false,
       });
       setFormData({ name: '', email: '', subject: '', message: '' });
     } catch (error) {
       console.error('EmailJS submission failed:', error);
       setStatus({
         type: 'error',
-        message: `Unable to send your message right now. Please try again or email me directly at ${PROFILE.email}.`,
+        message: `Unable to send via form right now. Click below to email ${PROFILE.email} directly.`,
+        showMailto: true,
       });
     }
   };
@@ -292,7 +299,20 @@ export default function Contact() {
                 {status.type === 'success' && <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5" />}
                 {status.type === 'error' && <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />}
                 {status.type === 'loading' && <Loader2 className="w-5 h-5 shrink-0 mt-0.5 animate-spin" />}
-                <span>{status.message}</span>
+                <div className="space-y-2.5">
+                  <span>{status.message}</span>
+                  {status.showMailto && (
+                    <div>
+                      <a
+                        href={buildMailtoHref()}
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 transition-all"
+                      >
+                        <Mail className="w-3.5 h-3.5" />
+                        <span>Send via Email App</span>
+                      </a>
+                    </div>
+                  )}
+                </div>
               </div>
             )}
 
