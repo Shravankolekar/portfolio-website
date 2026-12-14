@@ -20,7 +20,7 @@ export const PROFILE = {
   // Configurable social URLs
   socials: {
     github: 'https://github.com/shravankoleka',
-    linkedin: 'https://linkedin.com/in/aditi-donge-578401290',
+    linkedin: 'https://www.linkedin.com/in/shravan-kolekar-356a31241/',
   },
 };
 
