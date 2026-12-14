@@ -68,10 +68,11 @@ export default function Contact() {
     const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
     const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
     const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+    const web3formsKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
 
     setStatus({ type: 'loading', message: 'Sending your message...', showMailto: false });
 
-    // Primary path: EmailJS when environment variables are configured
+    // 1. Primary path: EmailJS when environment variables are configured
     if (serviceId && templateId && publicKey) {
       try {
         await emailjs.send(
@@ -97,7 +98,42 @@ export default function Contact() {
         setFormData({ name: '', email: '', subject: '', message: '' });
         return;
       } catch (error) {
-        console.error('EmailJS submission failed, falling back to FormSubmit:', error);
+        console.error('EmailJS submission failed, trying fallback:', error);
+      }
+    }
+
+    // 2. Web3Forms path when VITE_WEB3FORMS_ACCESS_KEY is configured in .env / secrets
+    if (web3formsKey) {
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            access_key: web3formsKey,
+            name,
+            email,
+            subject: `Portfolio Message: ${subject}`,
+            message,
+            from_name: 'Shravan Kolekar Portfolio',
+            replyto: email,
+          }),
+        });
+
+        const w3fData = await res.json().catch(() => ({}));
+        if (res.ok && w3fData.success) {
+          setStatus({
+            type: 'success',
+            message: `Thank you, ${name}! Your message has been sent to ${PROFILE.email}. I will get back to you soon.`,
+            showMailto: false,
+          });
+          setFormData({ name: '', email: '', subject: '', message: '' });
+          return;
+        }
+      } catch (error) {
+        console.error('Web3Forms submission failed, trying FormSubmit fallback:', error);
       }
     }
 
