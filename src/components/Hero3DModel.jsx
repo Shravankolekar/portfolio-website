@@ -179,7 +179,7 @@ export default function Hero3DModel() {
   );
 
   return (
-    <div className="w-full h-[250px] sm:h-[360px] lg:h-[430px] relative">
+    <div className="w-full h-[250px] sm:h-[360px] lg:h-[470px] xl:h-[520px] relative">
       <ModelErrorBoundary fallback={fallbackUI}>
         <Canvas
           camera={{ position: [0, 0.4, 5.1], fov: 42 }}

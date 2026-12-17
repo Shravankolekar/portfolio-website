@@ -13,7 +13,7 @@ export default function Education() {
         subtitle="Strong foundation in computer applications, software engineering, and database systems."
       />
 
-      <div className="relative max-w-3xl mx-auto">
+      <div className="relative w-full max-w-[1440px] mx-auto">
         <div
           aria-hidden="true"
           className="absolute left-3 sm:left-6 top-2 bottom-2 w-0.5 bg-gradient-to-b from-cyan-400 via-blue-500 to-purple-500/20"

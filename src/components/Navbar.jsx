@@ -36,7 +36,7 @@ export default function Navbar() {
     >
       <nav
         aria-label="Primary Navigation"
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between"
+        className="w-full max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 h-16 sm:h-20 flex items-center justify-between"
       >
         {/* Left Brand */}
         <a

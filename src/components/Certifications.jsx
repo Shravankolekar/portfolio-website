@@ -13,7 +13,7 @@ export default function Certifications() {
         subtitle="Verified technical training in Python programming and full-stack web application development."
       />
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
         {CERTIFICATIONS.map((cert, index) => (
           <motion.div
             key={cert.id}

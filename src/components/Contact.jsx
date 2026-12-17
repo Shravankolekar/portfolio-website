@@ -196,7 +196,7 @@ export default function Contact() {
         subtitle="Have a project, job opportunity, or collaboration in mind? Feel free to contact me."
       />
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 max-w-6xl mx-auto">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
         {/* Left Contact Info Panel */}
         <motion.div
           initial={{ opacity: 0, x: -24 }}

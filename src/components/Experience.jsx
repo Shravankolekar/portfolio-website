@@ -13,7 +13,7 @@ export default function Experience() {
         subtitle="Hands-on enterprise ERPNext customization, corporate operations, and full-stack Python development."
       />
 
-      <div className="relative max-w-4xl mx-auto">
+      <div className="relative w-full max-w-[1440px] mx-auto">
         {/* Vertical Glowing Timeline Line */}
         <div
           aria-hidden="true"

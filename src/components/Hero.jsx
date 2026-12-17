@@ -88,7 +88,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center pt-20 pb-12 sm:pt-26 sm:pb-16 lg:pt-28 lg:pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto z-10"
+      className="relative min-h-screen flex items-center pt-20 pb-12 sm:pt-26 sm:pb-16 lg:pt-28 lg:pb-20 px-4 sm:px-8 lg:px-12 xl:px-16 w-full max-w-[1680px] mx-auto z-10"
     >
       {/* Subtle Ambient Hero Glow */}
       <div
@@ -100,20 +100,20 @@ export default function Hero() {
         className="absolute bottom-10 right-1/4 w-80 h-80 bg-cyan-500/15 rounded-full blur-[130px] pointer-events-none"
       />
 
-      <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+      <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         {/* Left Content */}
         <motion.div
           initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65 }}
-          className="lg:col-span-7 text-center lg:text-left"
+          className="lg:col-span-6 text-center lg:text-left"
         >
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-400/25 text-cyan-300 text-xs sm:text-sm font-mono mb-6">
             <Sparkles className="w-3.5 h-3.5 text-cyan-300" />
             <span>Available for Backend &amp; ERPNext Engineering</span>
           </div>
 
-          <h1 className="font-display text-[2rem] sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.14] mb-3 sm:mb-4">
+          <h1 className="font-display text-[2rem] sm:text-5xl lg:text-6xl xl:text-[4rem] font-extrabold tracking-tight text-white leading-[1.12] mb-3 sm:mb-4">
             Hi, I&apos;m{' '}
             <span className="gradient-text block sm:inline">Shravan Kolekar</span>
           </h1>
@@ -209,9 +209,9 @@ export default function Hero() {
           initial={{ opacity: 0, scale: 0.92 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.75, delay: 0.15 }}
-          className="lg:col-span-5 relative flex items-center justify-center"
+          className="lg:col-span-6 relative flex items-center justify-center"
         >
-          <div className="relative w-full max-w-md lg:max-w-none">
+          <div className="relative w-full max-w-md lg:max-w-2xl">
             <div
               aria-hidden="true"
               className="absolute inset-6 rounded-full bg-gradient-to-tr from-blue-500/20 via-cyan-400/15 to-purple-500/20 blur-3xl"

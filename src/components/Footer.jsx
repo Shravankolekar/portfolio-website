@@ -10,7 +10,7 @@ export default function Footer() {
 
   return (
     <footer className="relative z-10 border-t border-white/10 bg-navy-950/85 backdrop-blur-xl">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div className="w-full max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 py-10">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="text-center md:text-left">
             <p className="font-display text-base sm:text-lg font-bold text-white">
