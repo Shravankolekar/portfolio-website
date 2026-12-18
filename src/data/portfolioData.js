@@ -19,7 +19,7 @@ export const PROFILE = {
   resumeFileName: 'Shravan_Kolekar_Resume.pdf',
   // Configurable social URLs
   socials: {
-    github: 'https://github.com/shravankoleka',
+    github: 'https://github.com/Shravankolekar',
     linkedin: 'https://www.linkedin.com/in/shravan-kolekar-356a31241/',
   },
 };
