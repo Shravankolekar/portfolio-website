@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import emailjs from '@emailjs/browser';
 import {
@@ -26,38 +26,7 @@ export default function Contact() {
   const [status, setStatus] = useState({
     type: 'idle', // 'idle' | 'loading' | 'success' | 'error'
     message: '',
-    showMailto: false,
   });
-
-  const formRef = useRef(null);
-  const [returnUrl, setReturnUrl] = useState('');
-
-  const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-  const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
-  const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
-  const web3formsKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
-  const hasJsProvider = Boolean((serviceId && templateId && publicKey) || web3formsKey);
-
-  useEffect(() => {
-    const { origin, pathname, search } = window.location;
-    setReturnUrl(`${origin}${pathname}?sent=1#contact`);
-
-    const params = new URLSearchParams(search);
-    if (params.get('sent') === '1') {
-      setStatus({
-        type: 'success',
-        message: `Thank you! Your message has been delivered to ${PROFILE.email}. I will get back to you soon.`,
-        showMailto: false,
-      });
-
-      const cleanUrl = `${pathname}#contact`;
-      window.history.replaceState({}, '', cleanUrl);
-      const el = document.getElementById('contact');
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth' });
-      }
-    }
-  }, []);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -70,13 +39,14 @@ export default function Contact() {
   };
 
   const handleSubmit = async (e) => {
+    e.preventDefault();
+
     const name = formData.name.trim();
     const email = formData.email.trim();
     const subject = formData.subject.trim();
     const message = formData.message.trim();
 
     if (!name || !email || !subject || !message) {
-      e.preventDefault();
       setStatus({
         type: 'error',
         message: 'Please fill in all fields before sending your message.',
@@ -87,7 +57,6 @@ export default function Contact() {
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
-      e.preventDefault();
       setStatus({
         type: 'error',
         message: 'Please enter a valid email address.',
@@ -96,16 +65,14 @@ export default function Contact() {
       return;
     }
 
-    // Default zero-config path: native HTML POST directly to https://formsubmit.co/kolekarshravan31@gmail.com
-    if (!hasJsProvider) {
-      setStatus({ type: 'loading', message: 'Sending your message...', showMailto: false });
-      return;
-    }
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+    const web3formsKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
 
-    e.preventDefault();
     setStatus({ type: 'loading', message: 'Sending your message...', showMailto: false });
 
-    // 1. EmailJS when environment variables are configured
+    // 1. Primary path: EmailJS when environment variables are configured
     if (serviceId && templateId && publicKey) {
       try {
         await emailjs.send(
@@ -135,24 +102,21 @@ export default function Contact() {
       }
     }
 
-    // 2. Web3Forms path when VITE_WEB3FORMS_ACCESS_KEY is configured
+    // 2. Web3Forms path when VITE_WEB3FORMS_ACCESS_KEY is configured in .env / secrets
     if (web3formsKey) {
       try {
+        const payload = new FormData();
+        payload.append('access_key', web3formsKey);
+        payload.append('name', name);
+        payload.append('email', email);
+        payload.append('subject', `Portfolio Message: ${subject}`);
+        payload.append('message', message);
+        payload.append('from_name', 'Shravan Kolekar Portfolio');
+        payload.append('replyto', email);
+
         const res = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
-          },
-          body: JSON.stringify({
-            access_key: web3formsKey,
-            name,
-            email,
-            subject: `Portfolio Message: ${subject}`,
-            message,
-            from_name: 'Shravan Kolekar Portfolio',
-            replyto: email,
-          }),
+          body: payload,
         });
 
         const w3fData = await res.json().catch(() => ({}));
@@ -165,18 +129,64 @@ export default function Contact() {
           setFormData({ name: '', email: '', subject: '', message: '' });
           return;
         }
+
+        setStatus({
+          type: 'error',
+          message: w3fData.message || `Unable to deliver via Web3Forms right now. Click below to email ${PROFILE.email} directly.`,
+          showMailto: true,
+        });
+        return;
       } catch (error) {
-        console.error('Web3Forms submission failed:', error);
+        console.error('Web3Forms submission failed, trying FormSubmit fallback:', error);
       }
     }
 
-    // Fallback to native FormSubmit form POST if JS API calls failed
-    if (formRef.current) {
-      formRef.current.submit();
-    } else {
+    // Zero-config direct email notification path via FormSubmit AJAX API (no private credentials in code)
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(PROFILE.email)}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          _replyto: email,
+          _subject: `Portfolio Message: ${subject}`,
+          _template: 'table',
+          message,
+        }),
+      });
+
+      const data = await response.json().catch(() => ({}));
+      const isSuccess = response.ok && (data.success === true || data.success === 'true');
+
+      if (isSuccess) {
+        setStatus({
+          type: 'success',
+          message: `Thank you, ${name}! Your message has been delivered to ${PROFILE.email}. I will get back to you soon.`,
+          showMailto: false,
+        });
+        setFormData({ name: '', email: '', subject: '', message: '' });
+        return;
+      }
+
+      if (typeof data.message === 'string' && data.message.toLowerCase().includes('activat')) {
+        setStatus({
+          type: 'error',
+          message: `One-time activation needed: FormSubmit sent an activation email to ${PROFILE.email}. Please open your inbox (or Spam), click "Activate Form", and then resend. You can also send directly via your email app below.`,
+          showMailto: true,
+        });
+        return;
+      }
+
+      throw new Error(data.message || 'Submission rejected');
+    } catch (error) {
+      console.error('Direct form delivery failed:', error);
       setStatus({
         type: 'error',
-        message: `Unable to deliver automatically right now. Click below to send directly to ${PROFILE.email}.`,
+        message: `Unable to deliver automatically right now. Click below to send your message directly to ${PROFILE.email} via your email app.`,
         showMailto: true,
       });
     }
@@ -303,22 +313,7 @@ export default function Contact() {
           transition={{ duration: 0.55 }}
           className="lg:col-span-7 glass-card p-5 sm:p-8"
         >
-          <form
-            ref={formRef}
-            action={`https://formsubmit.co/${PROFILE.email}`}
-            method="POST"
-            onSubmit={handleSubmit}
-            className="space-y-5"
-            noValidate
-          >
-            <input
-              type="hidden"
-              name="_subject"
-              value={formData.subject ? `Portfolio Message: ${formData.subject}` : 'New Portfolio Message'}
-            />
-            <input type="hidden" name="_template" value="table" />
-            {returnUrl && <input type="hidden" name="_next" value={returnUrl} />}
-            <input type="text" name="_honey" style={{ display: 'none' }} tabIndex={-1} autoComplete="off" />
+          <form onSubmit={handleSubmit} className="space-y-5" noValidate>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
                 <label htmlFor="name" className="block text-sm font-medium text-slate-200 mb-2">
